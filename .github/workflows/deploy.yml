@@ -36,7 +36,7 @@ jobs:
           script: |
             set -eu
             docker pull ghcr.io/${{ github.repository }}:latest
-            docker rm -f react-app || true
-            docker run -d --name react-app --restart unless-stopped -p 8084:3000 ghcr.io/${{ github.repository }}:latest
+            docker rm -f react-dashboard || true
+            docker run -d --name react-dashboard --restart unless-stopped -p 8084:3000 ghcr.io/${{ github.repository }}:latest
             sleep 3
             curl -fsS http://127.0.0.1:8084/ >/dev/null
